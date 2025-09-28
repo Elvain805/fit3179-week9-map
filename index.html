@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agriculture, Forestry & Fishing — Water Use by State (2021–22)</title>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    #water_map { max-width: 1000px; margin: 16px auto; }
+  </style>
+</head>
+<body>
+  <h1>Agriculture, Forestry & Fishing — Water Use by State (2021–22)</h1>
+  <div id="water_map"></div>
+
+  <script>
+    vegaEmbed("#water_map", "aus_water_choropleth.vg.json").catch(console.error);
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Distributed Water Use by Australian States (2021–22, GL)",
+  "width": 900,
+  "height": 600,
+
+  "projection": {
+    "type": "mercator",
+    "center": [134, -30],
+    "scale": 780
+  },
+
+  "layer": [
+    {
+      "data": { "graticule": { "step": [10, 10] } },
+      "mark": { "type": "geoshape", "fill": null, "stroke": "#cfd8dc", "strokeWidth": 0.6 }
+    },
+    {
+      "data": {
+        "url": "ne_10m_admin_1_states_provinces.json",
+        "format": { "type": "topojson", "feature": "ne_10m_admin_1_states_provinces" }
+      },
+      "transform": [
+        {
+          "calculate": "datum.properties.STATE_NAME ? datum.properties.STATE_NAME : (datum.properties.name_en ? datum.properties.name_en : datum.properties.name)",
+          "as": "STATE_NAME"
+        },
+        {
+          "lookup": "STATE_NAME",
+          "from": {
+            "data": { "url": "water_use_clean.csv" },
+            "key": "Location",
+            "fields": ["Distributed water (GL)"]
+          }
+        },
+        { "filter": "isValid(datum['Distributed water (GL)'])" }
+      ],
+      "mark": { "type": "geoshape", "stroke": "white", "strokeWidth": 1 },
+      "encoding": {
+        "color": {
+          "field": "Distributed water (GL)",
+          "type": "quantitative",
+          "scale": { "scheme": "blues" },
+          "legend": { "title": "Distributed water (GL)" }
+        },
+        "tooltip": [
+          { "field": "STATE_NAME", "type": "nominal", "title": "State" },
+          { "field": "Distributed water (GL)", "type": "quantitative" }
+        ]
+      }
+    }
+  ]
+}
